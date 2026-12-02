@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1 Advanced Prep &mdash; Mock Test 1 Vocabulary Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16202c;
+    --ink-soft: #5b6472;
+    --sage: #4f8a5b;
+    --sage-dark: #35603d;
+    --sage-bg: #eaf3ea;
+    --sage-bg-strong: #d7ead9;
+    --lilac: #7c65b8;
+    --lilac-dark: #5c4590;
+    --lilac-bg: #f1ecfa;
+    --amber: #d9a441;
+    --mustard-bg: #f8f0dd;
+    --mustard-dark: #9c7327;
+    --slate: #6b7684;
+    --slate-dark: #3a4552;
+    --slate-bg: #eef0f2;
+    --good: #2f7a45;
+    --good-bg: #e5f3e8;
+    --bad: #b5443a;
+    --bad-bg: #fbe9e7;
+    --paper: #fdfcfa;
+    --card: #ffffff;
+    --line: #e8e5df;
+    --maxw: 1180px;
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 2.5px solid var(--sage-dark); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* Nav (shared) */
+  header.nav { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(253,252,250,0.9); backdrop-filter: blur(8px); z-index: 50; }
+  .nav-inner { max-width: var(--maxw); margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.2px; display: flex; align-items: center; gap: 9px; }
+  .brand-mark { width: 9px; height: 9px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 3px var(--sage-bg); }
+  nav.links { display: flex; gap: 4px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); flex-wrap: wrap; }
+  nav.links a { padding: 8px 13px; border-radius: 20px; display: inline-flex; align-items: center; transition: background .15s ease, color .15s ease; }
+  nav.links a.active { color: var(--sage-dark); background: var(--sage-bg); font-weight: 700; }
+  nav.links a:not(.active):hover { color: var(--ink); background: #f1efe9; }
+  nav.links .caret { font-size: 0.55rem; margin-left: 4px; opacity: 0.55; }
+
+  .nav-item { position: relative; }
+  .nav-dropdown {
+    position: absolute; top: 100%; left: 0; padding-top: 6px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 14px 32px -16px rgba(22,32,44,0.28);
+    padding: 6px; min-width: 210px; z-index: 60;
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .15s ease, transform .15s ease, visibility .15s ease;
+  }
+  .nav-item:hover .nav-dropdown,
+  .nav-item.open .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown a {
+    display: block; padding: 8px 10px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+    color: var(--ink-soft);
+  }
+  .nav-dropdown a:hover { background: var(--sage-bg); color: var(--ink); }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+  /* Section header (shared) */
+  .sec { padding: 26px 32px 0; }
+  .sec-title { max-width: var(--maxw); margin: 0 auto 12px; display: flex; align-items: center; gap: 10px; }
+  .sec-title .bar { width: 3px; height: 18px; background: var(--sage); border-radius: 2px; }
+  .sec-title h2 { margin: 0; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); }
+  .sec-title .sub { font-size: 0.76rem; color: var(--ink-soft); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+  /* Quiz panel */
+  .quiz-panel { max-width: var(--maxw); margin: 16px auto 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; display: none; }
+  .quiz-panel.open { display: block; }
+  .quiz-text { font-size: 0.92rem; line-height: 1.9; color: var(--ink); margin-bottom: 22px; }
+  .quiz-gapnum { font-family: var(--mono); font-weight: 700; color: var(--sage-dark); font-size: 0.78rem; }
+  .quiz-q { border-top: 1px solid var(--line); padding: 16px 0; }
+  .quiz-q:first-of-type { border-top: none; padding-top: 0; }
+  .quiz-q-label { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; }
+  .quiz-explain {
+    display: none; margin-top: 10px; background: var(--sage-bg); border-radius: 9px; padding: 10px 12px;
+    font-size: 0.79rem; color: var(--ink); line-height: 1.4;
+  }
+  .quiz-explain strong { color: var(--sage-dark); }
+  .quiz-panel.checked .quiz-explain { display: block; }
+
+  .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .quiz-check-btn { font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--sage-dark); padding: 11px 22px; border: none; border-radius: 22px; cursor: pointer; }
+  .quiz-check-btn:hover { background: var(--sage); }
+  .quiz-score { font-size: 0.85rem; font-weight: 700; color: var(--sage-dark); display: none; }
+  .quiz-panel.checked .quiz-score { display: inline-block; }
+  .quiz-panel.checked .quiz-check-btn { display: none; }
+
+  footer { padding: 22px 32px 34px; text-align: center; color: var(--ink-soft); font-size: 0.78rem; font-family: var(--mono); }
+  footer .credit { display: block; margin-top: 8px; opacity: 0.55; font-size: 0.72rem; letter-spacing: 0.3px; }
+
+  @media (max-width: 880px) {
+    .nav-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    nav.links { gap: 6px; }
+    .nav-dropdown { left: 50%; right: auto; transform: translateX(-50%) translateY(-4px); width: min(86vw, 240px); }
+    .nav-item:hover .nav-dropdown, .nav-item.open .nav-dropdown { transform: translateX(-50%) translateY(0); }
+  }
+</style>
+<style>
+  .ex-header { padding: 26px 32px 0; max-width: var(--maxw); margin: 0 auto; }
+  .ex-back { display:inline-flex; align-items:center; gap:6px; font-family: var(--mono); font-size:0.74rem; font-weight:700; color: var(--sage-dark); margin-bottom:16px; }
+  .ex-back:hover { text-decoration: underline; }
+  .ex-kicker { font-family: var(--mono); font-size:0.7rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; }
+  .ex-title { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); margin:0 0 6px; font-weight:600; letter-spacing:-0.3px; }
+  .ex-subtitle { font-size: 0.92rem; color: var(--ink-soft); margin: 0 0 6px; max-width: 680px; }
+  .jump { display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 4px; }
+  .jump a { font-size:0.8rem; font-weight:700; padding:9px 16px; border-radius:20px; border:1.5px solid; }
+  .jump a.green { color:var(--sage-dark); border-color:var(--sage); background:var(--sage-bg); }
+  .jump a.lilac { color:var(--lilac-dark); border-color:var(--lilac); background:var(--lilac-bg); }
+  .jump a.amber { color:var(--mustard-dark); border-color:var(--amber); background:var(--mustard-bg); }
+  .part-band { max-width: var(--maxw); margin: 34px auto 0; padding: 0 32px; }
+  .part-band span { display:inline-block; font-size:0.95rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:10px 18px; border-radius:10px; }
+  .part-band.green span { background:var(--sage-bg-strong); color:var(--sage-dark); }
+  .part-band.lilac span { background:var(--lilac-bg); color:var(--lilac-dark); }
+  .part-band.amber span { background:var(--mustard-bg); color:var(--mustard-dark); }
+  .sec.lilac .sec-title .bar { background: var(--lilac); }
+  .sec.amber .sec-title .bar { background: var(--amber); }
+  .quiz-panel { border-top: 4px solid var(--sage); }
+  .quiz-panel.lilac { border-top-color: var(--lilac); }
+  .quiz-panel.amber { border-top-color: var(--amber); }
+  .quiz-instr { font-size:0.88rem; font-weight:600; color:var(--ink); margin:0 0 10px; }
+  .quiz-title { font-family: var(--display); text-align:center; font-size:1.1rem; margin: 6px 0 12px; }
+  .quiz-text { line-height: 2.5; }
+  .quiz-text .quiz-input { margin: 2px 4px; }
+  .stem { font-family: var(--mono); font-weight:700; font-size:0.72rem; color:var(--mustard-dark); background:var(--mustard-bg); padding:3px 7px; border-radius:6px; }
+  .quiz-select { cursor:pointer; text-align:left; padding:8px 8px; }
+  .gap-list .gap-sentence { padding: 8px 0; border-top: 1px solid var(--line); }
+  .gap-list .gap-sentence:first-child { border-top: none; }
+  .quiz-wordbank { font-size: 0.9rem; font-weight:600; color: var(--ink); margin: 0 0 14px; background: var(--slate-bg); padding: 12px 16px; border-radius: 10px; text-align:center; line-height:1.9; }
+  .gap-sentence { font-size: 0.92rem; color: var(--ink); line-height: 2.2; margin: 0; }
+  .quiz-input { font-family: var(--mono); font-size: 0.88rem; font-weight: 600; text-align: center; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); transition: border-color .15s ease, background .15s ease; }
+  .quiz-input:focus { outline: none; border-color: var(--sage-dark); }
+  .quiz-input.is-correct, .quiz-panel.revealed .quiz-input { pointer-events: none; }
+  .quiz-input.is-empty { border-color: var(--amber); background: var(--mustard-bg); }
+  .quiz-msg { display:none; margin: 14px 0 0; font-size: 0.86rem; font-weight: 600; padding: 10px 14px; border-radius: 10px; background: var(--mustard-bg); color: var(--mustard-dark); }
+  .quiz-msg.show { display:block; }
+  .quiz-msg.good { background: var(--good-bg); color: var(--good); }
+  .quiz-show-btn { display:none; font-size: 0.8rem; font-weight: 700; color: var(--sage-dark); background: var(--sage-bg); padding: 10px 20px; border: 1.5px solid var(--sage); border-radius: 22px; cursor: pointer; }
+  .quiz-panel.checked .quiz-show-btn { display:inline-block; }
+  .quiz-panel.revealed .quiz-show-btn, .quiz-panel.revealed .quiz-check-btn { display:none !important; }
+  .quiz-input.is-correct { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+  .quiz-input.is-wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+  .kwt-original { color: var(--ink); font-size: 0.86rem; margin: 0 0 8px; }
+  .kwt-key { display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.4px; background: var(--sage-bg); color: var(--sage-dark); padding: 4px 10px; border-radius: 8px; margin-left: 6px; vertical-align: 1px; }
+  .kwt-second { font-size: 0.92rem; color: var(--ink); line-height: 1.7; margin: 0; }
+  .m-grid { display:grid; grid-template-columns: minmax(240px, 1fr) 1.6fr; gap: 26px; }
+  .m-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; border-top:1px solid var(--line); font-size:0.92rem; }
+  .m-row:first-child { border-top:none; }
+  .m-defs li { font-size:0.9rem; padding:6px 0; border-top:1px solid var(--line); line-height:1.4; }
+  .m-defs li:first-child { border-top:none; }
+  .quiz-explain-list { display:none; margin-top:18px; background: var(--sage-bg); border-radius:10px; padding:12px 16px; columns: 2; column-gap: 28px; }
+  .lilac .quiz-explain-list { background: var(--lilac-bg); }
+  .amber .quiz-explain-list { background: var(--mustard-bg); }
+  .quiz-panel.revealed .quiz-explain-list { display:block; }
+  .quiz-panel.checked .quiz-explain { display: none; }
+  .quiz-panel.revealed .quiz-explain { display: block; }
+  .quiz-explain-list li { display:flex; gap:8px; font-size:0.82rem; line-height:1.45; padding:4px 0; break-inside: avoid; }
+  .quiz-explain-list .ex-n { font-family: var(--mono); font-weight:700; color: var(--ink-soft); min-width: 18px; }
+  .quiz-explain-list strong { color: var(--good); }
+  .quiz-retry-btn { display:none; font-size: 0.8rem; font-weight: 700; color: var(--ink); background: #fff; padding: 10px 20px; border: 1.5px solid var(--line); border-radius: 22px; cursor: pointer; }
+  .quiz-panel.revealed .quiz-retry-btn { display:inline-block; }
+  .quiz-panel.checked .quiz-check-btn { display:inline-block !important; }
+  .quiz-score { font-size: 1rem; }
+  @media (max-width: 760px) { .m-grid { grid-template-columns: 1fr; } .quiz-explain-list { columns: 1; } .kwt-second .quiz-input, .gap-sentence .quiz-input { width: 100% !important; margin: 6px 0; } }
+
+  :root {
+    --ink: #34404A; --ink-soft: #667079;
+    --sage: #4E7692; --sage-dark: #3E6480; --sage-bg: #E8F1F7; --sage-bg-strong: #D6E5F0;
+    --lilac: #D9A08A; --lilac-dark: #A9694F; --lilac-bg: #F8E8E1;
+    --amber: #8A97A3; --mustard-bg: #EEF1F3; --mustard-dark: #4F5B66;
+    --slate-bg: #F2EFEA;
+    --paper: #FCFAF7; --line: #E5DFD6;
+  }
+  header.nav { position: sticky; top: 0; z-index: 50; background: rgba(252,250,247,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #E5DFD6; }
+  header.nav .nav-inner { max-width: 1180px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  header.nav .brand-group { display: flex; align-items: baseline; gap: 12px; }
+  header.nav .brand { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.15rem; display: flex; align-items: center; gap: 9px; color: #34404A; }
+  header.nav .brand-mark { width: 9px; height: 9px; border-radius: 50%; background: #4E7692; box-shadow: 0 0 0 3px #E8F1F7; }
+  header.nav .brand-crumb { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500; color: #667079; letter-spacing: 0; }
+  header.nav .brand-crumb:hover, header.nav .brand-crumb.on { color: #34404A; }
+  header.nav nav.links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-family: 'Inter', sans-serif; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #667079; }
+  header.nav nav.links .nav-top, header.nav nav.links .nav-trigger { padding: 8px 13px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; color: #667079; background: none; font-size: 0.76rem; font-weight: 600; transition: background .15s ease, color .15s ease; }
+  header.nav nav.links a.nav-top:hover, header.nav nav.links .nav-trigger:hover { color: #34404A; background: #f1efe9; }
+  header.nav nav.links .active.nav-top, header.nav nav.links .nav-trigger.active { color: #4E7692; background: #E8F1F7; font-weight: 700; }
+  header.nav .nav-off { opacity: 0.45; cursor: default; }
+  header.nav .caret { font-size: 0.55rem; opacity: 0.55; }
+  header.nav .nav-item { position: relative; }
+  header.nav .nav-dropdown { position: absolute; top: calc(100% + 6px); left: 0; right: auto; min-width: 230px; background: #fff; border: 1px solid #E5DFD6; border-radius: 12px; box-shadow: 0 14px 32px -16px rgba(52,64,74,0.28); padding: 6px; z-index: 60; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s ease, transform .15s ease, visibility .15s ease; }
+  header.nav .nav-item:hover .nav-dropdown, header.nav .nav-item.open .nav-dropdown, header.nav .nav-item:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  header.nav .nav-dropdown a, header.nav .nav-soon { display: block; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #667079; }
+  header.nav .nav-dropdown a:hover, header.nav .nav-dropdown a.active { background: #E8F1F7; color: #34404A; }
+  header.nav .nav-soon { opacity: 0.55; }
+  .subnav .sub-off { padding: 3px 6px; opacity: 0.45; }
+  @media (max-width: 880px) {
+    header.nav .nav-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px; }
+    header.nav .nav-dropdown { display: none; position: fixed; top: auto; left: 16px; right: 16px; width: auto; min-width: 0; transform: none !important; margin-top: 6px; }
+    header.nav .nav-item:hover .nav-dropdown, header.nav .nav-item.open .nav-dropdown, header.nav .nav-item:focus-within .nav-dropdown { display: block; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand-group">
+      <a class="brand" href="../index.html"><span class="brand-mark"></span>C1 Advanced Prep</a>
+      <a class="brand-crumb" href="CAE_Exam_Essentials.html">Exam Essentials</a>
+    </div>
+    <nav class="links">
+      <a href="../index.html" class="nav-top">Home</a>
+      <div class="nav-item">
+        <a href="CAE_Use_of_English_test1.html" class="nav-trigger">Use of English <span class="caret">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="CAE_Use_of_English_test1.html">Practice Test 1 (Parts 1–4)</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="CAE_Reading_part5_unit1.html" class="nav-trigger">Reading <span class="caret">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="CAE_Reading_part5_unit1.html">Part 5 — Unit 1: Mind &amp; technology</a>
+        </div>
+      </div>
+      <span class="nav-top nav-off" title="Coming soon">Writing</span>
+      <span class="nav-top nav-off" title="Coming soon">Listening</span>
+      <div class="nav-item">
+        <a href="CAE_Speaking_general.html" class="nav-trigger">Speaking <span class="caret">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="CAE_Speaking_general.html">Overview</a>
+          <a href="CAE_Speaking_part1.html">Part 1 — Interview</a>
+          <a href="CAE_Speaking_part2.html">Part 2 — Long Turn</a>
+          <a href="CAE_Speaking_part3.html">Part 3 — Collaborative Task</a>
+          <span class="nav-soon">Part 4 — Discussion · coming soon</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="ex-header">
+  <a class="ex-back" href="../index.html">&larr; Back to Home</a>
+  <div class="ex-kicker">Mock Test 1 &middot; Vocabulary Review</div>
+  <h1 class="ex-title">Mock Test 1 &mdash; Vocabulary Review</h1>
+  <p class="ex-subtitle">Review the key words and phrases from Mock Test 1. Complete every question in an exercise, then press <strong>Check my answers</strong>. You will see which answers are right or wrong and you can try again. When you have finished, open <strong>Show answers &amp; explanations</strong> to understand why.</p>
+  <div class="jump"><a class="green" href="#uoe">Use of English &middot; 1&ndash;4</a><a class="lilac" href="#reading">Reading &middot; 5&ndash;7</a><a class="amber" href="#listening">Listening &middot; 8&ndash;10</a></div>
+</div>
+
+<div class="part-band green" id="uoe"><span>Use of English vocabulary</span></div>
+<section class="sec green">
+  <div class="sec-title"><span class="bar"></span><h2>1. Multiple-choice cloze</h2><span class="sub">Use of English &middot; Part 1</span></div>
+  <div class="quiz-panel open green" id="q1">
+    <p class="quiz-instr">Choose the word that best fits each gap.</p>
+    <h3 class="quiz-title">Living for the screen</h3>
+    <p class="quiz-text">At concerts these days, many fans <span class="quiz-gapnum">(1)</span> <select class="quiz-input quiz-select" data-a="whip"><option value="">choose</option><option value="snap">snap</option><option value="whip">whip</option><option value="flick">flick</option><option value="rip">rip</option></select> out their phones the moment the band walks on stage. They are so keen to <span class="quiz-gapnum">(2)</span> <select class="quiz-input quiz-select" data-a="capture"><option value="">choose</option><option value="seize">seize</option><option value="grasp">grasp</option><option value="snatch">snatch</option><option value="capture">capture</option></select> every second on film that they barely notice what is happening <span class="quiz-gapnum">(3)</span> <select class="quiz-input quiz-select" data-a="right"><option value="">choose</option><option value="right">right</option><option value="quite">quite</option><option value="merely">merely</option><option value="barely">barely</option></select> in front of them. Many are <span class="quiz-gapnum">(4)</span> <select class="quiz-input quiz-select" data-a="counting"><option value="">choose</option><option value="settling">settling</option><option value="counting">counting</option><option value="assuming">assuming</option><option value="swearing">swearing</option></select> on their phones to remember the night for them, rather than <span class="quiz-gapnum">(5)</span> <select class="quiz-input quiz-select" data-a="attending"><option value="">choose</option><option value="engaging">engaging</option><option value="applying">applying</option><option value="attending">attending</option><option value="dedicating">dedicating</option></select> to the music itself. Psychologists warn that this habit can have a lasting <span class="quiz-gapnum">(6)</span> <select class="quiz-input quiz-select" data-a="impact"><option value="">choose</option><option value="result">result</option><option value="aspect">aspect</option><option value="extent">extent</option><option value="impact">impact</option></select> on our memories. In one recent study, people who had filmed a show were far less <span class="quiz-gapnum">(7)</span> <select class="quiz-input quiz-select" data-a="accurate"><option value="">choose</option><option value="faithful">faithful</option><option value="accurate">accurate</option><option value="exact">exact</option><option value="factual">factual</option></select> when they were asked to describe it the next day, <span class="quiz-gapnum">(8)</span> <select class="quiz-input quiz-select" data-a="compared"><option value="">choose</option><option value="measured">measured</option><option value="matched">matched</option><option value="compared">compared</option><option value="confronted">confronted</option></select> with those who had simply watched and listened.</p>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>whip &check;</strong> <u>Whip out</u> your phone = take it out very quickly. Snap, flick and rip don't go with out in this meaning.</span></li><li><span class="ex-n">2</span><span><strong>capture &check;</strong> <u>Capture a moment</u> = record it in a photo or video. Seize means take a chance, grasp means hold or understand, and snatch means take something quickly from someone.</span></li><li><span class="ex-n">3</span><span><strong>right &check;</strong> <u>Right in front of</u> = exactly in front of. Quite, merely and barely don't go before a place like this.</span></li><li><span class="ex-n">4</span><span><strong>counting &check;</strong> <u>Count on something</u> = depend on it. Settle on means choose, swear on means promise, and assume doesn't go with on.</span></li><li><span class="ex-n">5</span><span><strong>attending &check;</strong> <u>Attend to something</u> = give it your full attention. We say <u>engage with</u> and <u>apply yourself to</u>, so the others don't fit before <u>to</u>.</span></li><li><span class="ex-n">6</span><span><strong>impact &check;</strong> <u>Have an impact on</u> = have an effect on. We say the result of, an aspect of, the extent of.</span></li><li><span class="ex-n">7</span><span><strong>accurate &check;</strong> <u>Accurate</u> = correct, without mistakes. Faithful means true to an original, exact is for numbers or copies, and factual means based on facts.</span></li><li><span class="ex-n">8</span><span><strong>compared &check;</strong> <u>Compared with</u> shows the difference between two groups. Measured goes with against, matched means put together, and confronted means faced with a problem.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec green">
+  <div class="sec-title"><span class="bar"></span><h2>2. Open cloze</h2><span class="sub">Use of English &middot; Part 2</span></div>
+  <div class="quiz-panel open green" id="q2">
+    <p class="quiz-instr">Write one word in each gap.</p>
+    <h3 class="quiz-title">A prize for young inventors</h3>
+    <p class="quiz-text">Launched in 2015, the Bright Futures Prize rewards young inventors <span class="quiz-gapnum">(1)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="between" placeholder="one word" style="width:120px"> the ages of 16 and 21. Last year's winner, Maya Lin, <span class="quiz-gapnum">(2)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="whose" placeholder="one word" style="width:120px"> solar-powered backpack charges phones on the go, says the experience changed her life. 'The value of support like this cannot <span class="quiz-gapnum">(3)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="be" placeholder="one word" style="width:120px"> overestimated,' she says. 'Lots of teenagers have brilliant ideas, but nobody takes <span class="quiz-gapnum">(4)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="them" placeholder="one word" style="width:120px"> seriously.' Entrants can work alone or in teams, and they do not need to have started <span class="quiz-gapnum">(5)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="their" placeholder="one word" style="width:120px"> own company. 'We're looking for people <span class="quiz-gapnum">(6)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="with" placeholder="one word" style="width:120px"> a clear vision,' explains organiser Tom Hale. '<span class="quiz-gapnum">(7)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="it" placeholder="one word" style="width:120px"> doesn't matter how much money you have. What counts is whether your idea could <span class="quiz-gapnum">(8)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="make" placeholder="one word" style="width:120px"> a real difference to people's lives.'</p>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>between &check;</strong> <u>Between the ages of</u> 16 <u>and</u> 21.</span></li><li><span class="ex-n">2</span><span><strong>whose &check;</strong> The backpack belongs to Maya. <u>Whose</u> joins a person to something that belongs to them.</span></li><li><span class="ex-n">3</span><span><strong>be &check;</strong> <u>Cannot be overestimated</u> = it is very, very important.</span></li><li><span class="ex-n">4</span><span><strong>them &check;</strong> <u>Them</u> refers back to the teenagers: <u>take someone seriously</u>.</span></li><li><span class="ex-n">5</span><span><strong>their &check;</strong> <u>Own</u> always needs a word like my, your or their before it.</span></li><li><span class="ex-n">6</span><span><strong>with &check;</strong> <u>People with a vision</u> = people who have a vision.</span></li><li><span class="ex-n">7</span><span><strong>It &check;</strong> The sentence needs a subject: <u>It doesn't matter…</u></span></li><li><span class="ex-n">8</span><span><strong>make &check;</strong> <u>Make a difference</u> = have a good effect.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec green">
+  <div class="sec-title"><span class="bar"></span><h2>3. Word formation</h2><span class="sub">Use of English &middot; Part 3</span></div>
+  <div class="quiz-panel open green" id="q3">
+    <p class="quiz-instr">Use the word in capitals to form a word that fits in the gap.</p>
+    <h3 class="quiz-title">Home sweet home</h3>
+    <p class="quiz-text">When the comedian Billy Williams sang about the <span class="quiz-gapnum">(1)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="incompetence" placeholder="" style="width:150px"><span class="stem">COMPETENT</span> of amateur decorators, audiences laughed. Today, DIY is a normal hobby, and our homes have changed <span class="quiz-gapnum">(2)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="irrevocably" placeholder="" style="width:150px"><span class="stem">REVOKE</span>. The <span class="quiz-gapnum">(3)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="formality" placeholder="" style="width:150px"><span class="stem">FORMAL</span> of Victorian living rooms has gone, and thanks to central heating, every room is now <span class="quiz-gapnum">(4)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="accessible" placeholder="" style="width:150px"><span class="stem">ACCESS</span> at any time of day. We are surrounded by a <span class="quiz-gapnum">(5)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="bewildering" placeholder="" style="width:150px"><span class="stem">BEWILDER</span> range of gadgets. It is tempting to look back on the past with a sense of <span class="quiz-gapnum">(6)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="superiority" placeholder="" style="width:150px"><span class="stem">SUPERIOR</span>, but whether family life has really changed is a <span class="quiz-gapnum">(7)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="contentious" placeholder="" style="width:150px"><span class="stem">CONTEND</span> question. Some things, it seems, remain remarkably <span class="quiz-gapnum">(8)</span> <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="consistent" placeholder="" style="width:150px"><span class="stem">CONSIST</span>.</p>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>incompetence &check;</strong> After <u>the</u> we need a thing; the decorators were bad at it, so it is negative: in + compet + ence.</span></li><li><span class="ex-n">2</span><span><strong>irrevocably &check;</strong> It says how our homes have changed: in a way that can never go back. ir + revoc + ably.</span></li><li><span class="ex-n">3</span><span><strong>formality &check;</strong> After <u>the</u> we need a thing: formal → formality.</span></li><li><span class="ex-n">4</span><span><strong>accessible &check;</strong> It describes the room: you can enter and use it. access → accessible.</span></li><li><span class="ex-n">5</span><span><strong>bewildering &check;</strong> It describes the range: very confusing. bewilder → bewildering.</span></li><li><span class="ex-n">6</span><span><strong>superiority &check;</strong> After <u>a sense of</u> we need a thing: superior → superiority.</span></li><li><span class="ex-n">7</span><span><strong>contentious &check;</strong> It describes the question: people disagree about it. contend → contentious.</span></li><li><span class="ex-n">8</span><span><strong>consistent &check;</strong> After <u>remain remarkably</u> we need a describing word: the same over time. consist → consistent.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec green">
+  <div class="sec-title"><span class="bar"></span><h2>4. Key word transformations</h2><span class="sub">Use of English &middot; Part 4</span></div>
+  <div class="quiz-panel open green" id="q4">
+    <p class="quiz-instr">Complete the second sentence using the word given. Use between three and six words.</p>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 1</div>
+      <p class="kwt-original">There&#x27;s almost no time left before the exam. <span class="kwt-key">HARDLY</span></p>
+      <p class="kwt-second">There&#x27;s <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="hardly any time left" placeholder="3–6 words" style="width:260px"> before the exam.</p>
+      <div class="quiz-explain"><strong>hardly any time left &check;</strong> <u>Almost no</u> = <u>hardly any</u>.</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 2</div>
+      <p class="kwt-original">The DIY joke was beginning to seem old-fashioned. <span class="kwt-key">LOOK</span></p>
+      <p class="kwt-second">The DIY joke was <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="starting to look/beginning to look" placeholder="3–6 words" style="width:260px"> dated.</p>
+      <div class="quiz-explain"><strong>starting to look &check;</strong> <u>Seem</u> + describing word = <u>look</u> + describing word (dated = old-fashioned).</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 3</div>
+      <p class="kwt-original">The Teasmade failed to become popular because it was dangerous. <span class="kwt-key">CATCH</span></p>
+      <p class="kwt-second">The Teasmade <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="didn&#x27;t catch on because/did not catch on because/failed to catch on because" placeholder="3–6 words" style="width:260px"> it was dangerous.</p>
+      <div class="quiz-explain"><strong>didn&#x27;t catch on because &check;</strong> <u>Catch on</u> = become popular.</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 4</div>
+      <p class="kwt-original">The interviewers didn&#x27;t ask the bosses any difficult questions. <span class="kwt-key">EASY</span></p>
+      <p class="kwt-second">The interviewers <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="gave the bosses an easy/gave the bosses a very easy" placeholder="3–6 words" style="width:260px"> ride.</p>
+      <div class="quiz-explain"><strong>gave the bosses an easy &check;</strong> <u>Give someone an easy ride</u> = not ask them difficult questions.</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 5</div>
+      <p class="kwt-original">I didn&#x27;t know that ballet was so tiring. <span class="kwt-key">IDEA</span></p>
+      <p class="kwt-second">I <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="had no idea that ballet was/had no idea ballet was" placeholder="3–6 words" style="width:260px"> so tiring.</p>
+      <div class="quiz-explain"><strong>had no idea that ballet was &check;</strong> <u>Didn't know</u> = <u>had no idea</u>.</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 6</div>
+      <p class="kwt-original">Don&#x27;t let small problems make you depressed. <span class="kwt-key">GET</span></p>
+      <p class="kwt-second">Don&#x27;t <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="let small problems get you" placeholder="3–6 words" style="width:260px"> down.</p>
+      <div class="quiz-explain"><strong>let small problems get you &check;</strong> <u>Let something get you down</u> = let it make you sad.</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 7</div>
+      <p class="kwt-original">It is said that the children are developing a new language. <span class="kwt-key">SAID</span></p>
+      <p class="kwt-second">The children <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="are said to be developing" placeholder="3–6 words" style="width:260px"> a new language.</p>
+      <div class="quiz-explain"><strong>are said to be developing &check;</strong> <u>It is said that they are</u> + -ing → <u>They are said to be</u> + -ing, because it is happening now.</div>
+    </div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question 8</div>
+      <p class="kwt-original">Rupert&#x27;s teacher thinks he doesn&#x27;t practise seriously enough. <span class="kwt-key">ACCORDING</span></p>
+      <p class="kwt-second">Rupert doesn&#x27;t take his practice <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="seriously enough, according to his/seriously enough according to his" placeholder="3–6 words" style="width:260px"> teacher.</p>
+      <div class="quiz-explain"><strong>seriously enough, according to his &check;</strong> <u>Take something seriously enough</u>; <u>his teacher thinks</u> = <u>according to his teacher</u>.</div>
+    </div>
+
+
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<div class="part-band lilac" id="reading"><span>Reading vocabulary</span></div>
+<section class="sec lilac">
+  <div class="sec-title"><span class="bar"></span><h2>5. Match the words</h2><span class="sub">Reading &middot; Parts 5–8</span></div>
+  <div class="quiz-panel open lilac" id="q5">
+    <p class="quiz-instr">Match each word with its meaning. Choose the letter.</p>
+    <div class="m-grid"><div class="m-words"><div class="m-row"><span class="m-word"><b>1.</b> ubiquitous</span><select class="quiz-input quiz-select" data-a="d"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>2.</b> unruly</span><select class="quiz-input quiz-select" data-a="h"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>3.</b> entrenched</span><select class="quiz-input quiz-select" data-a="a"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>4.</b> foibles</span><select class="quiz-input quiz-select" data-a="j"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>5.</b> bewildering</span><select class="quiz-input quiz-select" data-a="f"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>6.</b> contentious</span><select class="quiz-input quiz-select" data-a="b"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>7.</b> adept</span><select class="quiz-input quiz-select" data-a="i"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>8.</b> wretched</span><select class="quiz-input quiz-select" data-a="c"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>9.</b> cumbersome</span><select class="quiz-input quiz-select" data-a="g"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>10.</b> rudimentary</span><select class="quiz-input quiz-select" data-a="e"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div></div><ol class="m-defs"><li><b>a.</b> so firmly established that it is hard to change</li><li><b>b.</b> likely to cause disagreement</li><li><b>c.</b> in very bad condition</li><li><b>d.</b> found everywhere</li><li><b>e.</b> very basic and simple</li><li><b>f.</b> very confusing</li><li><b>g.</b> large, heavy and difficult to use</li><li><b>h.</b> behaving badly and difficult to control</li><li><b>i.</b> very skilful</li><li><b>j.</b> small, slightly strange habits or weaknesses</li></ol></div>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>ubiquitous → d &check;</strong> <u>Ubiquitous</u> = found everywhere. In the book review, telephones and televisions had become ubiquitous.</span></li><li><span class="ex-n">2</span><span><strong>unruly → h &check;</strong> An <u>unruly</u> child behaves badly and is hard to control.</span></li><li><span class="ex-n">3</span><span><strong>entrenched → a &check;</strong> An <u>entrenched</u> belief is very hard to change, like the old obsession with fresh air.</span></li><li><span class="ex-n">4</span><span><strong>foibles → j &check;</strong> <u>Foibles</u> = small, slightly strange habits or weaknesses: “the foibles of the past”.</span></li><li><span class="ex-n">5</span><span><strong>bewildering → f &check;</strong> <u>Bewildering</u> = very confusing. Some viewers found the interviews bewildering.</span></li><li><span class="ex-n">6</span><span><strong>contentious → b &check;</strong> <u>Contentious</u> = likely to cause disagreement, like the bosses' pronouncements.</span></li><li><span class="ex-n">7</span><span><strong>adept → i &check;</strong> <u>Adept</u> = very skilful: people in charge must be adept at adapting to change.</span></li><li><span class="ex-n">8</span><span><strong>wretched → c &check;</strong> <u>Wretched</u> = in very bad condition, like the ship's paintwork.</span></li><li><span class="ex-n">9</span><span><strong>cumbersome → g &check;</strong> <u>Cumbersome</u> = big and difficult to use, like the old two-hand sign for 20.</span></li><li><span class="ex-n">10</span><span><strong>rudimentary → e &check;</strong> <u>Rudimentary</u> = very basic, like pidgin languages.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec lilac">
+  <div class="sec-title"><span class="bar"></span><h2>6. Complete with a phrase</h2><span class="sub">Reading &middot; Parts 5–8</span></div>
+  <div class="quiz-panel open lilac" id="q6">
+    <p class="quiz-instr">Complete the sentences with a phrase from the box. Change the form if necessary.</p>
+    <p class="quiz-wordbank">back something up &middot; beg the question &middot; catch on &middot; from scratch &middot; get to grips with &middot; give someone an easy ride &middot; pride of place &middot; stick with</p>
+    <div class="gap-list"><p class="gap-sentence"><b>1.</b> If you make a claim in your essay, you need to <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="back it up" placeholder="" style="width:220px"> with evidence.</p><p class="gap-sentence"><b>2.</b> The film&#x27;s ending <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="begs the question" placeholder="" style="width:220px">: why did nobody call the police?</p><p class="gap-sentence"><b>3.</b> The new app never really <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="caught on" placeholder="" style="width:220px">, so the company stopped selling it.</p><p class="gap-sentence"><b>4.</b> The file was lost, so we had to start the project again <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="from scratch" placeholder="" style="width:220px">.</p><p class="gap-sentence"><b>5.</b> It took me weeks to <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="get to grips with" placeholder="" style="width:220px"> the new software.</p><p class="gap-sentence"><b>6.</b> Journalists shouldn&#x27;t <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="give politicians an easy ride/give them an easy ride/give people an easy ride" placeholder="" style="width:220px">; they need to ask tough questions.</p><p class="gap-sentence"><b>7.</b> A photo of her grandparents has <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="pride of place" placeholder="" style="width:220px"> on the shelf in the living room.</p><p class="gap-sentence"><b>8.</b> The series was slow at first, but I&#x27;m glad I <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="stuck with" placeholder="" style="width:220px"> it.</p></div>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>back it up &check;</strong> <u>Back something up</u> = support it with evidence. The object (<u>it</u>) goes in the middle.</span></li><li><span class="ex-n">2</span><span><strong>begs the question &check;</strong> <u>Beg the question</u> = make people want to ask something. It ends in <u>-s</u> because the subject is the film's ending.</span></li><li><span class="ex-n">3</span><span><strong>caught on &check;</strong> <u>Catch on</u> = become popular. Past: <u>caught</u>.</span></li><li><span class="ex-n">4</span><span><strong>from scratch &check;</strong> <u>From scratch</u> = from the very beginning.</span></li><li><span class="ex-n">5</span><span><strong>get to grips with &check;</strong> <u>Get to grips with</u> = start to understand and deal with something difficult.</span></li><li><span class="ex-n">6</span><span><strong>give politicians an easy ride &check;</strong> <u>Give someone an easy ride</u> = not ask them difficult questions.</span></li><li><span class="ex-n">7</span><span><strong>pride of place &check;</strong> <u>Have pride of place</u> = be in the most important position.</span></li><li><span class="ex-n">8</span><span><strong>stuck with &check;</strong> <u>Stick with</u> something = continue with it. Past: <u>stuck</u>.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec lilac">
+  <div class="sec-title"><span class="bar"></span><h2>7. Choose the correct word</h2><span class="sub">Reading &middot; Parts 5–8</span></div>
+  <div class="quiz-panel open lilac" id="q7">
+    <p class="quiz-instr">Choose the correct word in each sentence.</p>
+    <div class="gap-list"><p class="gap-sentence"><b>1.</b> The new rule was accepted by everyone, apart from one <select class="quiz-input quiz-select" data-a="voice"><option value="">choose</option><option value="voice">voice</option><option value="sound">sound</option><option value="word">word</option></select> of dissent.</p><p class="gap-sentence"><b>2.</b> The series offered a <select class="quiz-input quiz-select" data-a="compelling"><option value="">choose</option><option value="forcing">forcing</option><option value="compelling">compelling</option><option value="pressing">pressing</option></select> insight into the world of big business.</p><p class="gap-sentence"><b>3.</b> The bosses made <select class="quiz-input quiz-select" data-a="sweeping"><option value="">choose</option><option value="brushing">brushing</option><option value="wiping">wiping</option><option value="sweeping">sweeping</option></select> statements without giving any evidence.</p><p class="gap-sentence"><b>4.</b> Many viewers found it hard to <select class="quiz-input quiz-select" data-a="contend"><option value="">choose</option><option value="compete">compete</option><option value="contend">contend</option><option value="combat">combat</option></select> with all the business terms.</p><p class="gap-sentence"><b>5.</b> The children seem to <select class="quiz-input quiz-select" data-a="impose"><option value="">choose</option><option value="impose">impose</option><option value="oppose">oppose</option><option value="expose">expose</option></select> grammatical structure on simple gestures.</p><p class="gap-sentence"><b>6.</b> After three days of storms, there was finally a <select class="quiz-input quiz-select" data-a="lull"><option value="">choose</option><option value="lapse">lapse</option><option value="gap">gap</option><option value="lull">lull</option></select>.</p><p class="gap-sentence"><b>7.</b> The interviews were full of business <select class="quiz-input quiz-select" data-a="jargon"><option value="">choose</option><option value="slang">slang</option><option value="jargon">jargon</option><option value="accents">accents</option></select>, so they were hard to follow.</p><p class="gap-sentence"><b>8.</b> This finding <select class="quiz-input quiz-select" data-a="upholds"><option value="">choose</option><option value="uplifts">uplifts</option><option value="upgrades">upgrades</option><option value="upholds">upholds</option></select> the idea that children turn a pidgin into a creole.</p></div>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>voice &check;</strong> <u>A voice of dissent</u> = one person who disagrees.</span></li><li><span class="ex-n">2</span><span><strong>compelling &check;</strong> <u>A compelling insight</u> = very interesting and convincing.</span></li><li><span class="ex-n">3</span><span><strong>sweeping &check;</strong> <u>Sweeping statements</u> = very general statements that are not always true.</span></li><li><span class="ex-n">4</span><span><strong>contend &check;</strong> <u>Contend with</u> = deal with a difficulty. Compete with is about trying to win, and combat doesn't go with <u>with</u>.</span></li><li><span class="ex-n">5</span><span><strong>impose &check;</strong> <u>Impose something on</u> = force it onto something. Oppose = be against, expose = show.</span></li><li><span class="ex-n">6</span><span><strong>lull &check;</strong> <u>A lull</u> = a short, quiet period in the middle of something, like a storm.</span></li><li><span class="ex-n">7</span><span><strong>jargon &check;</strong> <u>Jargon</u> = special words used by experts. Slang is informal language.</span></li><li><span class="ex-n">8</span><span><strong>upholds &check;</strong> <u>Uphold an idea</u> = support it and show it is right.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<div class="part-band amber" id="listening"><span>Listening vocabulary</span></div>
+<section class="sec amber">
+  <div class="sec-title"><span class="bar"></span><h2>8. Match the words</h2><span class="sub">Listening &middot; Parts 1–4</span></div>
+  <div class="quiz-panel open amber" id="q8">
+    <p class="quiz-instr">Match each word with its meaning. Choose the letter.</p>
+    <div class="m-grid"><div class="m-words"><div class="m-row"><span class="m-word"><b>1.</b> anticipation</span><select class="quiz-input quiz-select" data-a="c"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>2.</b> fumble</span><select class="quiz-input quiz-select" data-a="j"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>3.</b> humiliate</span><select class="quiz-input quiz-select" data-a="a"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>4.</b> much-maligned</span><select class="quiz-input quiz-select" data-a="g"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>5.</b> sceptical</span><select class="quiz-input quiz-select" data-a="e"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>6.</b> snigger</span><select class="quiz-input quiz-select" data-a="i"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>7.</b> disarming</span><select class="quiz-input quiz-select" data-a="b"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>8.</b> inhibitions</span><select class="quiz-input quiz-select" data-a="h"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>9.</b> resilient</span><select class="quiz-input quiz-select" data-a="d"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div><div class="m-row"><span class="m-word"><b>10.</b> approximate (verb)</span><select class="quiz-input quiz-select" data-a="f"><option value="">choose</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option></select></div></div><ol class="m-defs"><li><b>a.</b> to make someone feel stupid in front of other people</li><li><b>b.</b> making you feel friendly and relaxed</li><li><b>c.</b> the feeling of waiting for something to happen</li><li><b>d.</b> able to recover quickly from difficulties</li><li><b>e.</b> doubting that something is true</li><li><b>f.</b> to do something nearly, but not exactly, right</li><li><b>g.</b> criticised a lot, often unfairly</li><li><b>h.</b> feelings of shyness that stop you acting naturally</li><li><b>i.</b> to laugh quietly in an unkind way</li><li><b>j.</b> to handle something in an awkward, nervous way</li></ol></div>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>anticipation → c &check;</strong> “It's the <u>anticipation</u> that gets me”: the waiting before the speech is the worst part.</span></li><li><span class="ex-n">2</span><span><strong>fumble → j &check;</strong> “I <u>fumbled</u> for my notes”: she looked for them in a nervous, clumsy way.</span></li><li><span class="ex-n">3</span><span><strong>humiliate → a &check;</strong> “You don't want to <u>humiliate</u> yourself in front of people.”</span></li><li><span class="ex-n">4</span><span><strong>much-maligned → g &check;</strong> The man calls the news media <u>much-maligned</u>: people criticise it a lot, often unfairly.</span></li><li><span class="ex-n">5</span><span><strong>sceptical → e &check;</strong> The woman is <u>sceptical</u> about health stories: she doesn't believe them.</span></li><li><span class="ex-n">6</span><span><strong>snigger → i &check;</strong> “Go on, <u>snigger</u>”: Rupert expects people to laugh at him.</span></li><li><span class="ex-n">7</span><span><strong>disarming → b &check;</strong> Julien's <u>disarming</u> manner helped Rupert relax.</span></li><li><span class="ex-n">8</span><span><strong>inhibitions → h &check;</strong> Rupert dropped his <u>inhibitions</u>: he stopped feeling shy about dancing.</span></li><li><span class="ex-n">9</span><span><strong>resilient → d &check;</strong> Speaker 2 calls her friend <u>resilient</u>: she keeps going after every problem.</span></li><li><span class="ex-n">10</span><span><strong>approximate (verb) → f &check;</strong> “You can't <u>approximate</u>”: every movement must be exactly right.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec amber">
+  <div class="sec-title"><span class="bar"></span><h2>9. Complete with a phrase</h2><span class="sub">Listening &middot; Parts 1–4</span></div>
+  <div class="quiz-panel open amber" id="q9">
+    <p class="quiz-instr">Complete the sentences with a phrase from the box. Change the form if necessary.</p>
+    <p class="quiz-wordbank">be under no illusions &middot; cave in &middot; get on someone&#x27;s nerves &middot; keep a straight face &middot; put something down to &middot; stand by someone &middot; steer clear of &middot; take something at face value</p>
+    <div class="gap-list"><p class="gap-sentence"><b>1.</b> I <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="&#x27;m under no illusions/am under no illusions" placeholder="" style="width:220px"> about my chances: I know I won&#x27;t win.</p><p class="gap-sentence"><b>2.</b> As soon as the children started crying, their dad <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="caved in" placeholder="" style="width:220px"> and bought them ice cream.</p><p class="gap-sentence"><b>3.</b> My brother&#x27;s constant whistling really <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="gets on my nerves" placeholder="" style="width:220px">.</p><p class="gap-sentence"><b>4.</b> The joke was so funny that I could hardly <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="keep a straight face" placeholder="" style="width:220px">.</p><p class="gap-sentence"><b>5.</b> She <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="puts her success down to/put her success down to/puts it down to" placeholder="" style="width:220px"> hard work and a bit of luck.</p><p class="gap-sentence"><b>6.</b> Whatever happens, I&#x27;ll always <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="stand by" placeholder="" style="width:220px"> my best friend.</p><p class="gap-sentence"><b>7.</b> Most people <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="steer clear of" placeholder="" style="width:220px"> him because he&#x27;s always talking about himself.</p><p class="gap-sentence"><b>8.</b> You shouldn&#x27;t <input class="quiz-input" type="text" autocomplete="off" spellcheck="false" data-a="take news stories at face value/take everything at face value/take things at face value/take stories at face value/take news at face value" placeholder="" style="width:220px">; always check the facts first.</p></div>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>'m under no illusions &check;</strong> <u>Be under no illusions</u> = know the real situation. After <u>I</u> we need <u>'m</u> (am).</span></li><li><span class="ex-n">2</span><span><strong>caved in &check;</strong> <u>Cave in</u> = finally agree after saying no. Past: <u>caved</u>.</span></li><li><span class="ex-n">3</span><span><strong>gets on my nerves &check;</strong> <u>Get on someone's nerves</u> = annoy them. It ends in <u>-s</u> because the subject is the whistling; <u>someone's</u> changes to <u>my</u>.</span></li><li><span class="ex-n">4</span><span><strong>keep a straight face &check;</strong> <u>Keep a straight face</u> = try not to laugh.</span></li><li><span class="ex-n">5</span><span><strong>puts her success down to &check;</strong> <u>Put something down to</u> = say that it is the reason for something.</span></li><li><span class="ex-n">6</span><span><strong>stand by &check;</strong> <u>Stand by someone</u> = support them.</span></li><li><span class="ex-n">7</span><span><strong>steer clear of &check;</strong> <u>Steer clear of</u> = avoid.</span></li><li><span class="ex-n">8</span><span><strong>take news stories at face value &check;</strong> <u>Take something at face value</u> = believe it without checking.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+<section class="sec amber">
+  <div class="sec-title"><span class="bar"></span><h2>10. Choose the correct word</h2><span class="sub">Listening &middot; Parts 1–4</span></div>
+  <div class="quiz-panel open amber" id="q10">
+    <p class="quiz-instr">Choose the correct word in each sentence.</p>
+    <div class="gap-list"><p class="gap-sentence"><b>1.</b> When I stood up to speak, my mind went <select class="quiz-input quiz-select" data-a="blank"><option value="">choose</option><option value="empty">empty</option><option value="blank">blank</option><option value="clear">clear</option></select> and I forgot everything.</p><p class="gap-sentence"><b>2.</b> Many people are terrified of <select class="quiz-input quiz-select" data-a="public"><option value="">choose</option><option value="public">public</option><option value="open">open</option><option value="common">common</option></select> speaking.</p><p class="gap-sentence"><b>3.</b> The posters <select class="quiz-input quiz-select" data-a="depicted"><option value="">choose</option><option value="described">described</option><option value="drew">drew</option><option value="depicted">depicted</option></select> a perfect family life in the suburbs.</p><p class="gap-sentence"><b>4.</b> Some journalists write stories just to create a <select class="quiz-input quiz-select" data-a="stir"><option value="">choose</option><option value="stir">stir</option><option value="storm">storm</option><option value="noise">noise</option></select>.</p><p class="gap-sentence"><b>5.</b> Ballet <select class="quiz-input quiz-select" data-a="tones"><option value="">choose</option><option value="tightens">tightens</option><option value="tones">tones</option><option value="tunes">tunes</option></select> every part of your body, from your toes to your fingers.</p><p class="gap-sentence"><b>6.</b> After two minutes of exercise, I was <select class="quiz-input quiz-select" data-a="gasping"><option value="">choose</option><option value="sighing">sighing</option><option value="breathing">breathing</option><option value="gasping">gasping</option></select> for breath.</p><p class="gap-sentence"><b>7.</b> Since he started dancing, his admiration for professionals has <select class="quiz-input quiz-select" data-a="sharpened"><option value="">choose</option><option value="sharpened">sharpened</option><option value="hardened">hardened</option><option value="brightened">brightened</option></select> considerably.</p><p class="gap-sentence"><b>8.</b> She&#x27;s had a lot of <select class="quiz-input quiz-select" data-a="knocks"><option value="">choose</option><option value="hits">hits</option><option value="knocks">knocks</option><option value="punches">punches</option></select> in her life, but she always bounces back.</p></div>
+<ol class="quiz-explain-list"><li><span class="ex-n">1</span><span><strong>blank &check;</strong> <u>My mind went blank</u> = I suddenly couldn't remember anything.</span></li><li><span class="ex-n">2</span><span><strong>public &check;</strong> <u>Public speaking</u> = speaking in front of an audience.</span></li><li><span class="ex-n">3</span><span><strong>depicted &check;</strong> <u>Depict</u> = show in a picture. Described is for words, and drew would need an artist as the subject.</span></li><li><span class="ex-n">4</span><span><strong>stir &check;</strong> <u>Create a stir</u> = make people excited or angry.</span></li><li><span class="ex-n">5</span><span><strong>tones &check;</strong> <u>Tone</u> your body = make your muscles firm.</span></li><li><span class="ex-n">6</span><span><strong>gasping &check;</strong> <u>Gasp for breath</u> = breathe quickly and with difficulty.</span></li><li><span class="ex-n">7</span><span><strong>sharpened &check;</strong> His admiration <u>has sharpened</u> = it has become stronger.</span></li><li><span class="ex-n">8</span><span><strong>knocks &check;</strong> <u>A lot of knocks</u> = a lot of problems or bad experiences.</span></li></ol>
+    <p class="quiz-msg" role="status"></p>
+    <div class="quiz-footer">
+      <button class="quiz-check-btn" type="button">Check my answers</button>
+      <span class="quiz-score"></span>
+      <button class="quiz-show-btn" type="button">Show answers &amp; explanations</button>
+      <button class="quiz-retry-btn" type="button">Start again</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  C1 Advanced Prep &mdash; Mock Test 1 Vocabulary Review
+  <span class="credit">Site by Alina Iuga</span>
+</footer>
+
+<script>
+  function norm(s) {
+    return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
+  }
+  document.querySelectorAll('.quiz-panel').forEach(function (panel) {
+    var inputs = panel.querySelectorAll('.quiz-input');
+    var scoreEl = panel.querySelector('.quiz-score');
+    var msg = panel.querySelector('.quiz-msg');
+    var checkBtn = panel.querySelector('.quiz-check-btn');
+    function say(text, good) { msg.textContent = text; msg.className = 'quiz-msg show' + (good ? ' good' : ''); }
+    inputs.forEach(function (inp) {
+      ['input', 'change'].forEach(function (ev) {
+        inp.addEventListener(ev, function () { inp.classList.remove('is-wrong', 'is-empty'); });
+      });
+    });
+    checkBtn.addEventListener('click', function () {
+      var empty = 0;
+      inputs.forEach(function (inp) {
+        if (!norm(inp.value)) { empty++; inp.classList.add('is-empty'); }
+      });
+      if (empty) {
+        say('Answer every question first: ' + empty + (empty === 1 ? ' answer is' : ' answers are') + ' still empty. Try your best, then check.');
+        return;
+      }
+      var ok = 0;
+      inputs.forEach(function (inp) {
+        var answers = inp.dataset.a.split('/').map(norm);
+        var good = answers.indexOf(norm(inp.value)) !== -1;
+        if (good) ok++;
+        inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+        inp.classList.add(good ? 'is-correct' : 'is-wrong');
+      });
+      scoreEl.textContent = 'Score: ' + ok + ' / ' + inputs.length;
+      panel.classList.add('checked');
+      checkBtn.textContent = 'Check again';
+      if (ok === inputs.length) {
+        say('Excellent! All correct. Open the explanations to see why.', true);
+      } else {
+        say('Green answers are correct. Change the red ones and press Check again, or open the answers and explanations.');
+      }
+    });
+    panel.querySelector('.quiz-show-btn').addEventListener('click', function () {
+      panel.classList.add('revealed');
+      msg.className = 'quiz-msg';
+    });
+    panel.querySelector('.quiz-retry-btn').addEventListener('click', function () {
+      inputs.forEach(function (inp) { inp.value = ''; inp.classList.remove('is-correct', 'is-wrong', 'is-empty'); });
+      panel.classList.remove('checked', 'revealed');
+      scoreEl.textContent = '';
+      msg.className = 'quiz-msg';
+      checkBtn.textContent = 'Check my answers';
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+<script id="site-nav-js">
+  document.querySelectorAll('header.nav .nav-item').forEach(function (item) {
+    var t = item.querySelector('.nav-trigger');
+    t.addEventListener('click', function (e) {
+      if (window.matchMedia('(hover: none)').matches && !item.classList.contains('open')) { e.preventDefault(); item.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('header.nav .nav-item.open').forEach(function (i) { if (!i.contains(e.target)) i.classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
